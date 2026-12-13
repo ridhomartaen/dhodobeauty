@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pemesanan layanan Dhodo Beauty - pilih layanan, jadwal, dan isi data pelanggan." />
+  <title>Pemesanan Layanan - Dhodo Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fas fa-spa"></i></span>
+        Dhodo Beauty
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Beranda</a>
+        <a href="services.html">Layanan</a>
+        <a href="booking.html" class="active">Pemesanan</a>
+        <a href="dashboard.html">Riwayat</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('assets/cat-rambut.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+      <h1>Pemesanan <span class="accent">Layanan</span></h1>
+      <p>Pilih layanan, tentukan jadwal, dan lengkapi data diri Anda</p>
+      <div class="breadcrumb"><a href="index.html">Beranda</a> &nbsp;/&nbsp; Pemesanan</div>
+    </div>
+  </section>
+
+  <!-- ============ FORM PEMESANAN ============ -->
+  <section class="section">
+    <div class="container">
+      <form id="bookingForm" novalidate>
+        <div class="booking-wrap">
+
+          <!-- ============ LEFT: FORM ============ -->
+          <div class="booking-form-side">
+
+            <!-- STEP 1: PILIH LAYANAN -->
+            <div class="form-section">
+              <h3><span class="step">1</span> Pilih Layanan</h3>
+              <p class="form-text" style="margin-top: -8px; margin-bottom: 12px;">Centang satu atau lebih layanan yang Anda inginkan.</p>
+              <div class="service-picker" id="servicePicker">
+                <!-- Diisi oleh JavaScript -->
+              </div>
+              <div class="form-error" id="err-services">Pilih minimal satu layanan.</div>
+            </div>
+
+            <!-- STEP 2: JADWAL -->
+            <div class="form-section">
+              <h3><span class="step">2</span> Tentukan Jadwal</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bookingDate">Tanggal <span class="req">*</span></label>
+                  <input type="date" id="bookingDate" class="form-control" />
+                  <div class="form-error" id="err-date">Tanggal wajib diisi dan tidak boleh hari yang lalu.</div>
+                </div>
+                <div class="form-group">
+                  <label for="therapist">Therapist / Stylist</label>
+                  <select id="therapist" class="form-control">
+                    <option value="">- Pilih -</option>
+                    <!-- Diisi oleh JavaScript -->
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Pilih Jam <span class="req">*</span></label>
+                <div class="time-slots" id="timeSlots">
+                  <!-- Diisi oleh JavaScript -->
+                </div>
+                <div class="form-error" id="err-time">Pilih jam perawatan.</div>
+              </div>
+            </div>
+
+            <!-- STEP 3: DATA PELANGGAN -->
+            <div class="form-section">
+              <h3><span class="step">3</span> Data Pelanggan</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nama">Nama Lengkap <span class="req">*</span></label>
+                  <input type="text" id="nama" class="form-control" placeholder="Contoh: Siti Aminah" maxlength="60" />
+                  <div class="form-error" id="err-nama">Nama wajib diisi minimal 3 karakter.</div>
+                </div>
+                <div class="form-group">
+                  <label for="telepon">No. Telepon / HP <span class="req">*</span></label>
+                  <input type="tel" id="telepon" class="form-control" placeholder="08xxxxxxxxxx" maxlength="15" />
+                  <div class="form-error" id="err-telepon">Format telepon tidak valid (8-15 digit angka).</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" class="form-control" placeholder="nama@email.com" />
+                <div class="form-error" id="err-email">Format email tidak valid.</div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="jenisKelamin">Jenis Kelamin <span class="req">*</span></label>
+                  <select id="jenisKelamin" class="form-control">
+                    <option value="">- Pilih -</option>
+                    <option value="Perempuan">Perempuan</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                  </select>
+                  <div class="form-error" id="err-jk">Jenis kelamin wajib dipilih.</div>
+                </div>
+                <div class="form-group">
+                  <label for="umur">Umur</label>
+                  <input type="number" id="umur" class="form-control" placeholder="Tahun" min="10" max="100" />
+                  <div class="form-error" id="err-umur">Umur harus antara 10 sampai 100 tahun.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="alamat">Alamat <span class="req">*</span></label>
+                <textarea id="alamat" class="form-control" rows="2" placeholder="Alamat lengkap Anda" maxlength="200"></textarea>
+                <div class="form-error" id="err-alamat">Alamat wajib diisi minimal 5 karakter.</div>
+              </div>
+              <div class="form-group">
+                <label for="catatan">Catatan (opsional)</label>
+                <textarea id="catatan" class="form-control" rows="2" placeholder="Permintaan khusus, alergi, dll." maxlength="300"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+              <i class="fas fa-check-circle"></i> Konfirmasi Pemesanan
+            </button>
+          </div>
+
+          <!-- ============ RIGHT: SUMMARY ============ -->
+          <div class="booking-summary-side">
+            <div class="summary-card">
+              <h3>Ringkasan Pemesanan</h3>
+              <p class="sub">Periksa kembali pesanan Anda sebelum konfirmasi.</p>
+
+              <div class="summary-meta">
+                <div><span>Tanggal</span> <strong id="sumDate">-</strong></div>
+                <div><span>Jam</span> <strong id="sumTime">-</strong></div>
+                <div><span>Therapist</span> <strong id="sumTherapist">-</strong></div>
+              </div>
+
+              <h4 style="font-family: 'Poppins', sans-serif; font-size: 0.9rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Layanan Dipilih</h4>
+              <div class="summary-list" id="summaryList">
+                <div class="empty">Belum ada layanan dipilih.</div>
+              </div>
+
+              <div class="summary-meta">
+                <div><span>Total Durasi</span> <strong id="sumDuration">-</strong></div>
+                <div><span>Jumlah Layanan</span> <strong id="sumCount">0</strong></div>
+              </div>
+
+              <div class="summary-total">
+                <span class="lbl">Total Pembayaran</span>
+                <span class="val" id="sumTotal">Rp 0</span>
+              </div>
+
+              <p style="font-size: 0.78rem; color: var(--gray); margin-top: 14px; line-height: 1.5;">
+                <i class="fas fa-info-circle"></i> Pembayaran dilakukan di tempat (cash/QRIS). Anda akan menerima nomor booking setelah konfirmasi.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ MODAL SUKSES ============ -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="ico"><i class="fas fa-check"></i></div>
+      <h3>Pemesanan Berhasil!</h3>
+      <p>Terima kasih, pesanan Anda telah tersimpan. Nomor booking Anda:</p>
+      <h2 style="color: var(--rose-dark); font-family: 'Poppins', sans-serif; letter-spacing: 2px; margin-bottom: 20px;" id="bookingCode">-</h2>
+      <div class="modal-actions">
+        <a href="dashboard.html" class="btn btn-primary"><i class="fas fa-list"></i> Lihat Riwayat</a>
+        <button type="button" class="btn btn-outline" id="modalClose">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color: var(--white); margin-bottom: 14px;">
+            <span class="logo-icon"><i class="fas fa-spa"></i></span>
+            Dhodo Beauty
+          </div>
+          <p>Beauty &amp; Elegance Center. Tempat perawatan kecantikan terpercaya di Serang, Banten.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="services.html">Layanan</a></li>
+            <li><a href="booking.html">Pemesanan</a></li>
+            <li><a href="dashboard.html">Riwayat</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="services.html">Perawatan Rambut</a></li>
+            <li><a href="services.html">Perawatan Wajah</a></li>
+            <li><a href="services.html">Perawatan Tubuh</a></li>
+            <li><a href="services.html">Makeup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Melati Raya No. 17, Serang, Banten<br />
+          <i class="fas fa-phone"></i> (0254) 200-1234<br />
+          <i class="fas fa-envelope"></i> info@dhodobeauty.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Dhodo Beauty. Dibuat untuk UAS Pemrograman Web 1 - Universitas Pamulang.
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Data salon -->
+  <script src="js/data.js"></script>
+  <!-- Logic umum (navbar) -->
+  <script src="js/main.js"></script>
+  <!-- Logic pemesanan -->
+  <script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daftar layanan perawatan Dhodo Beauty: perawatan rambut, wajah, tubuh, dan makeup." />
+  <title>Layanan Perawatan - Dhodo Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fas fa-spa"></i></span>
+        Dhodo Beauty
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Beranda</a>
+        <a href="services.html" class="active">Layanan</a>
+        <a href="booking.html">Pemesanan</a>
+        <a href="dashboard.html">Riwayat</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('assets/cat-wajah.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+      <h1>Layanan <span class="accent">Perawatan</span></h1>
+      <p>Berbagai pilihan perawatan kecantikan profesional untuk Anda</p>
+      <div class="breadcrumb"><a href="index.html">Beranda</a> &nbsp;/&nbsp; Layanan</div>
+    </div>
+  </section>
+
+  <!-- ============ KATEGORI SHOWCASE ============ -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kategori <span class="accent">Perawatan</span></h2>
+        <p>Pilih kategori perawatan favorit Anda</p>
+        <div class="section-divider"><span class="dot"></span></div>
+      </div>
+      <div class="category-showcase">
+        <div class="category-tile" data-kategori="Perawatan Rambut">
+          <img src="assets/cat-rambut.jpg" alt="Perawatan Rambut" />
+          <div class="label">
+            <small>05 Layanan</small>
+            <h3>Perawatan Rambut</h3>
+          </div>
+        </div>
+        <div class="category-tile" data-kategori="Perawatan Wajah">
+          <img src="assets/cat-wajah.jpg" alt="Perawatan Wajah" />
+          <div class="label">
+            <small>04 Layanan</small>
+            <h3>Perawatan Wajah</h3>
+          </div>
+        </div>
+        <div class="category-tile" data-kategori="Perawatan Tubuh">
+          <img src="assets/cat-tubuh.jpg" alt="Perawatan Tubuh" />
+          <div class="label">
+            <small>04 Layanan</small>
+            <h3>Perawatan Tubuh</h3>
+          </div>
+        </div>
+        <div class="category-tile" data-kategori="Makeup">
+          <img src="assets/cat-makeup.jpg" alt="Makeup" />
+          <div class="label">
+            <small>03 Layanan</small>
+            <h3>Makeup</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEARCH & FILTER ============ -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Search box -->
+      <div style="max-width: 500px; margin: 0 auto 28px; position: relative;">
+        <input type="text" id="searchInput" class="form-control" placeholder="Cari layanan... (contoh: facial, makeup)" style="padding-left: 42px;" />
+        <i class="fas fa-search" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--rose-gold);"></i>
+      </div>
+
+      <!-- Filter kategori (jQuery) -->
+      <div class="filter-bar" id="filterBar">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+
+      <!-- Hasil pencarian info -->
+      <p class="text-center" style="color: var(--gray); margin-bottom: 20px; font-size: 0.88rem;">
+        Menampilkan <span id="resultCount">0</span> layanan
+      </p>
+
+      <!-- Daftar layanan -->
+      <div class="grid grid-3" id="servicesGrid">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyResult" class="empty-state" style="display: none;">
+        <div class="ico"><i class="fas fa-search"></i></div>
+        <h3>Tidak ada layanan ditemukan</h3>
+        <p>Coba ubah kata kunci atau pilih kategori lain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Sudah Menemukan Layanan yang Diinginkan?</h2>
+        <p>Lanjutkan ke halaman pemesanan untuk memilih jadwal dan mengisi data diri Anda.</p>
+        <a href="booking.html" class="btn btn-primary">
+          <i class="fas fa-calendar-check"></i> Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color: var(--white); margin-bottom: 14px;">
+            <span class="logo-icon"><i class="fas fa-spa"></i></span>
+            Dhodo Beauty
+          </div>
+          <p>Beauty &amp; Elegance Center. Tempat perawatan kecantikan terpercaya di Serang, Banten.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="services.html">Layanan</a></li>
+            <li><a href="booking.html">Pemesanan</a></li>
+            <li><a href="dashboard.html">Riwayat</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="services.html">Perawatan Rambut</a></li>
+            <li><a href="services.html">Perawatan Wajah</a></li>
+            <li><a href="services.html">Perawatan Tubuh</a></li>
+            <li><a href="services.html">Makeup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Melati Raya No. 17, Serang, Banten<br />
+          <i class="fas fa-phone"></i> (0254) 200-1234<br />
+          <i class="fas fa-envelope"></i> info@dhodobeauty.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Dhodo Beauty. Dibuat untuk UAS Pemrograman Web 1 - Universitas Pamulang.
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Data salon -->
+  <script src="js/data.js"></script>
+  <!-- Logic umum (navbar) -->
+  <script src="js/main.js"></script>
+  <!-- Logic layanan -->
+  <script src="js/services.js"></script>
+</body>
+</html>

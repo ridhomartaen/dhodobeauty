@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Riwayat pemesanan layanan Dhodo Beauty - kelola pemesanan Anda." />
+  <title>Riwayat Pemesanan - Dhodo Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fas fa-spa"></i></span>
+        Dhodo Beauty
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Beranda</a>
+        <a href="services.html">Layanan</a>
+        <a href="booking.html">Pemesanan</a>
+        <a href="dashboard.html" class="active">Riwayat</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('assets/cat-tubuh.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+      <h1>Riwayat <span class="accent">Pemesanan</span></h1>
+      <p>Kelola dan pantau seluruh pemesanan layanan Anda</p>
+      <div class="breadcrumb"><a href="index.html">Beranda</a> &nbsp;/&nbsp; Riwayat</div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Statistik -->
+      <div class="dash-stats" id="dashStats">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+
+      <!-- Toolbar -->
+      <div class="dash-toolbar">
+        <div>
+          <h2 style="font-size: 1.4rem; margin-bottom: 2px;">Daftar Pemesanan</h2>
+          <p style="color: var(--gray); font-size: 0.88rem;">Total <span id="totalBookings">0</span> pemesanan tersimpan di perangkat ini.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <select id="filterStatus" class="form-control" style="width: auto; padding: 8px 30px 8px 12px;">
+            <option value="all">Semua Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Done">Done</option>
+            <option value="Canceled">Canceled</option>
+          </select>
+          <a href="booking.html" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Pesan Baru
+          </a>
+          <button type="button" class="btn btn-outline btn-sm" id="clearAllBtn">
+            <i class="fas fa-trash"></i> Hapus Semua
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel pemesanan -->
+      <div id="tableWrap">
+        <table class="booking-table" id="bookingTable">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Tanggal &amp; Jam</th>
+              <th>Pelanggan</th>
+              <th>Layanan</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTbody">
+            <!-- Diisi oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="ico"><i class="fas fa-calendar-xmark"></i></div>
+        <h3>Belum ada pemesanan</h3>
+        <p>Anda belum memiliki pemesanan tersimpan. Mulai pesan layanan sekarang!</p>
+        <a href="booking.html" class="btn btn-primary">
+          <i class="fas fa-calendar-check"></i> Buat Pemesanan
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ MODAL DETAIL ============ -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal" style="max-width: 560px; text-align: left;">
+      <div style="text-align: center; margin-bottom: 18px;">
+        <div class="ico"><i class="fas fa-receipt"></i></div>
+        <h3>Detail Pemesanan</h3>
+      </div>
+      <div id="detailContent" style="font-size: 0.9rem; line-height: 1.7;"></div>
+      <div class="modal-actions" style="margin-top: 22px;">
+        <button type="button" class="btn btn-outline" id="detailClose">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL KONFIRMASI HAPUS ============ -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <div class="ico" style="background: #FCE8E6; color: var(--danger);"><i class="fas fa-triangle-exclamation"></i></div>
+      <h3 id="confirmTitle">Hapus Pemesanan?</h3>
+      <p id="confirmText">Apakah Anda yakin ingin menghapus pemesanan ini? Tindakan tidak dapat dibatalkan.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirmCancel">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color: var(--white); margin-bottom: 14px;">
+            <span class="logo-icon"><i class="fas fa-spa"></i></span>
+            Dhodo Beauty
+          </div>
+          <p>Beauty &amp; Elegance Center. Tempat perawatan kecantikan terpercaya di Serang, Banten.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="services.html">Layanan</a></li>
+            <li><a href="booking.html">Pemesanan</a></li>
+            <li><a href="dashboard.html">Riwayat</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="services.html">Perawatan Rambut</a></li>
+            <li><a href="services.html">Perawatan Wajah</a></li>
+            <li><a href="services.html">Perawatan Tubuh</a></li>
+            <li><a href="services.html">Makeup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Melati Raya No. 17, Serang, Banten<br />
+          <i class="fas fa-phone"></i> (0254) 200-1234<br />
+          <i class="fas fa-envelope"></i> info@dhodobeauty.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Dhodo Beauty. Dibuat untuk UAS Pemrograman Web 1 - Universitas Pamulang.
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Data salon -->
+  <script src="js/data.js"></script>
+  <!-- Logic umum (navbar) -->
+  <script src="js/main.js"></script>
+  <!-- Logic dashboard -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
